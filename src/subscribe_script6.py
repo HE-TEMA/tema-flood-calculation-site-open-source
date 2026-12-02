@@ -23,9 +23,7 @@ if __name__ == "__main__":
             "endpoint": {
                 "uri": callback_url,
                 "accept": "application/json",
-                "receiverInfo": [
-                    {"key": "Authorization", "value": f"Basic {AUTH}"}
-                ],
+                "receiverInfo": [{"key": "Authorization", "value": f"Basic {AUTH}"}],
             }
         },
     }
