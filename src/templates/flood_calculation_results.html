@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Flood calculation results overview{% endblock %}
+
+{% block content %}
+<h1>Flood calculation results</h1>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">ID</th>
+      <th scope="col">Title</th>
+      <th scope="col">3Di download parameters</th>
+      <th scope="col">Filename in minio</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for entity in results %}
+    <tr>
+      <td><a href="/entities/{{ entity.id }}/">{{ entity.id }}</a></td>
+      <td>{{ entity.title }}</td>
+      <td>
+<pre>schematisation_name = "{{ entity.threedi_schematisation_name }}"
+simulation_id = "{{ entity.threedi_simulation }}"</pre>
+      </td>
+      <td>{{ entity.filename }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

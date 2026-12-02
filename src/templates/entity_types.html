@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Entity types overview{% endblock %}
+
+{% block content %}
+<h1>Entity types overview</h1>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">Entity type</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for entity_type in entity_types %}
+    <tr>
+      <td><a href="?entity_type={{ entity_type }}">{{ entity_type }}</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+
+{% endblock %}

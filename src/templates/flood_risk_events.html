@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Flood risk events overview{% endblock %}
+
+{% block content %}
+<h1>Flood risk events</h1>
+
+<!--
+    {{ events|tojson(indent=2) }}
+  -->
+
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">ID</th>
+      <th scope="col">Title</th>
+      <th scope="col">Elevation map</th>
+      <th scope="col">Rainfall</th>
+      <th scope="col">Rainfall duration</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for entity in events %}
+    <tr>
+      <td><a href="/entities/{{ entity.id }}/">{{ entity.id }}</a></td>
+      <td>{{ entity.title }}</td>
+      <td>
+        {% if entity.elevation_map_id %}
+        <a href="/entities/{{ entity.elevation_map_id }}/">&rarr; Link</a>
+        {% else %}
+        None
+        {% endif %}
+      </td>
+      <td>{{ entity.rainfall }}</td>
+      <td>{{ entity.rainfall_duration }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<p>
+  Note: for the moment, leave it to Reinout to use the form as it can start a simulation
+  :-)
+</p>
+<p>
+  <button class="btn btn-primary"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#collapsed-form">
+    Show form
+  </button>
+</p>
+
+<div class="card collapse" id="collapsed-form">
+  <div class="card-body">
+    <h5 class="card-title">Create new flood risk event</h5>
+    <p>It is hardcoded to the Ahr region for now, btw.</p>
+    <form action="/flood-risk-events/new/" method="post">
+      <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input required type="text" class="form-control" id="title" name="title">
+      </div>
+
+      <div class="mb-3">
+        <label for="elevation_map" class="form-label">Elevation map</label>
+        <select id="elevation_map" name="elevation_map" class="form-select" required>
+          {% for elevation_map in elevation_maps %}
+          <option value="{{ elevation_map.id }}">{{ elevation_map.title }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label for="rainfall" class="form-label">Rainfall (mm/h)</label>
+        <input required type="number" class="form-control" id="rainfall" name="rainfall">
+      </div>
+      <div class="mb-3">
+        <label for="rainfall_duration" class="form-label">Rainfall duration (h)</label>
+        <input required type="number" class="form-control" id="rainfall_duration" name="rainfall_duration">
+      </div>
+      <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

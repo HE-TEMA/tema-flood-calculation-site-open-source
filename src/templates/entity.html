@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Entity details{% endblock %}
+
+{% block content %}
+<h1>Entity <span class="small">{{ id }}</span></h1>
+
+<pre>{{ entity|tojson(indent=2) }}</pre>
+
+{% endblock %}

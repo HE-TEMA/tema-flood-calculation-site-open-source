@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}TEMA flood demo{% endblock %}
+
+{% block content %}
+<h1>TEMA flood demo</h1>
+
+<div class="alert alert-primary" role="alert">
+  <h4 class="alert-heading">Programming/debugging help</h4>
+  <p>
+    This is a simple utility website made by Nelen&amp;Schuurmans to help ourselves
+    program/debug the flood demo for the TEMA project.
+  </p>
+  <p>
+    The aim originally was to have something tangible to help get the interaction
+    between the partners going. But by now it is a generally useful website to see
+    what's happening in the context broker :-)
+  </p>
+  <ul>
+    <li><a href="https://github.com/HE-TEMA/tema-flood-calculation-site">
+        Github repo of this website</a>
+    </li>
+    <li><a href="https://github.com/threedi/tema-demo/">
+        (Github repo with Reinout's original demo ideas)</a>
+    </li>
+  </ul>
+</div>
+
+<p>The various applications have to subscribe to updates on specific context broker
+types. Here you can check if your subscription is configured correctly and whether you
+received any updates:</p>
+
+<ul>
+  <li><a href="/subscriptions/">Subscriptions overview</a></li>
+</ul>
+
+<p>
+  Simple overviews (for debug purposes) of the entities in the context broker, handy for
+  browsing the json content in your browser.
+</p>
+
+<ul>
+  <li><a href="/entities/">List of all entities</a></li>
+  <li><a href="entities/?entity_type=https://uri.etsi.org/ngsi-ld/default-context/Alert">
+      List of Alerts
+  </a></li>
+</ul>
+
+<p>
+  As Nelen&amp;Schuurmans, we listen to "Alerts". If it is a flood alert, we convert
+  that to a "HistoricalFloodRiskEvent" with some extra parameters. This gets picked up
+  by our application and, after some calculation, we create a "FloodCalculationResult".
+</p>
+
+<ul>
+  <li><a href="/historical-flood-risk-events/">List of HistoricalFloodRiskEvent entities</a></li>
+  <li><a href="/flood-calculation-results/">List of FloodCalculationResult entities</a></li>
+</ul>
+
+{% endblock %}

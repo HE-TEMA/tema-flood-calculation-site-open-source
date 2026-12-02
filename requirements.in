@@ -1,0 +1,7 @@
+Flask
+Flask-HTTPAuth
+minio
+prefect < 3
+pydantic
+requests
+sentry-sdk[flask]

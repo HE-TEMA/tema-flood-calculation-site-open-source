@@ -1,0 +1,10 @@
+services:
+
+  app:
+    build: .
+    volumes:
+      - .:/app
+    ports:
+      - 7772:8000
+    environment:
+      DEBUG: true

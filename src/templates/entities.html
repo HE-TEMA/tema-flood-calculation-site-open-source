@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Entities overview{% endblock %}
+
+{% block content %}
+<h1>Entities of type <span class="small">{{ entity_type }}</span></h1>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">ID</th>
+      <!--<th scope="col">Created</th>-->
+    </tr>
+  </thead>
+  <tbody>
+    {% for entity in entities %}
+    <tr>
+      <td><a href="/entities/{{ entity.id }}/">{{ entity.id }}</a></td>
+      <!-- <td>{{ entity.dateCreated }}</td> -->
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+
+{% endblock %}

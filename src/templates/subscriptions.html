@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Subscription overview{% endblock %}
+
+{% block content %}
+<h1>Subscription overview</h1>
+
+<p>
+  This is only a handy
+  overview. See <a href="https://orion.tema.digital-enabler.eng.it/v2/subscriptions">Orion's
+  own list</a> for full details.
+</p>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">Source type</th>
+      <th scope="col">Target url</th>
+      <th scope="col">Last success (CEST)</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for subscription in subscriptions %}
+    <tr>
+      <td>
+        <a href="{{ subscription.source_type_url }}">
+          {{ subscription.source_type }}
+        </a>
+      </td>
+      <td>{{ subscription.target_url }}</td>
+      {% if subscription.last_success %}
+      {%   if subscription.success_today %}
+      <td><b>{{ subscription.last_success.strftime('%Y-%m-%d %H:%M') }}</b></td>
+      {%   else %}
+      <td>{{ subscription.last_success.strftime('%Y-%m-%d %H:%M') }}</td>
+      {%   endif %}
+      {% else %}
+      <td>Never</td>
+      {% endif %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}
